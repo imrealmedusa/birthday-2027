@@ -19,38 +19,63 @@ function App() {
     };
 
     updateCountdown();
+
     const timer = setInterval(updateCountdown, 1000);
 
     return () => clearInterval(timer);
   }, []);
 
+  // Read preview mode from URL
   const previewPage = new URLSearchParams(
     window.location.search
   ).get("preview");
 
+  const isPreview = ["welcome", "memories", "cake"].includes(
+    previewPage
+  );
+
   let page;
 
-  // PREVIEW MODE (works on Vercel and locally)
-  if (previewPage === "welcome") {
-    page = (
-      <Welcome
-        onContinue={() => setCurrentPage("memories")}
-      />
-    );
-  } else if (previewPage === "memories") {
-    page =
-      currentPage === "cake" ? (
-        <Cake />
-      ) : (
-        <PhotoWall
-          onContinue={() => setCurrentPage("cake")}
-        />
-      );
-  } else if (previewPage === "cake") {
-    page = <Cake />;
+  // ==========================================
+  // PREVIEW MODE - WORKS ON VERCEL
+  // ==========================================
+
+  if (isPreview) {
+    if (previewPage === "cake") {
+      page = <Cake />;
+    } else if (previewPage === "memories") {
+      if (currentPage === "cake") {
+        page = <Cake />;
+      } else {
+        page = (
+          <PhotoWall
+            onContinue={() => setCurrentPage("cake")}
+          />
+        );
+      }
+    } else {
+      if (currentPage === "welcome") {
+        page = (
+          <Welcome
+            onContinue={() => setCurrentPage("memories")}
+          />
+        );
+      } else if (currentPage === "memories") {
+        page = (
+          <PhotoWall
+            onContinue={() => setCurrentPage("cake")}
+          />
+        );
+      } else {
+        page = <Cake />;
+      }
+    }
   }
 
-  // LOADING SCREEN
+  // ==========================================
+  // NORMAL WEBSITE - BIRTHDAY COUNTDOWN
+  // ==========================================
+
   else if (timeLeft === null) {
     page = (
       <div className="loading-screen">
@@ -59,12 +84,21 @@ function App() {
     );
   }
 
-  // BIRTHDAY COUNTDOWN LOCK
+  // Birthday is still locked
   else if (timeLeft > 0) {
     const days = Math.floor(timeLeft / 86400000);
-    const hours = Math.floor((timeLeft % 86400000) / 3600000);
-    const minutes = Math.floor((timeLeft % 3600000) / 60000);
-    const seconds = Math.floor((timeLeft % 60000) / 1000);
+
+    const hours = Math.floor(
+      (timeLeft % 86400000) / 3600000
+    );
+
+    const minutes = Math.floor(
+      (timeLeft % 3600000) / 60000
+    );
+
+    const seconds = Math.floor(
+      (timeLeft % 60000) / 1000
+    );
 
     page = (
       <div className="lock-screen">
@@ -110,21 +144,26 @@ function App() {
     );
   }
 
-  // NORMAL BIRTHDAY NAVIGATION
-  else if (currentPage === "welcome") {
-    page = (
-      <Welcome
-        onContinue={() => setCurrentPage("memories")}
-      />
-    );
-  } else if (currentPage === "memories") {
-    page = (
-      <PhotoWall
-        onContinue={() => setCurrentPage("cake")}
-      />
-    );
-  } else {
-    page = <Cake />;
+  // ==========================================
+  // NORMAL WEBSITE - AFTER BIRTHDAY UNLOCK
+  // ==========================================
+
+  else {
+    if (currentPage === "welcome") {
+      page = (
+        <Welcome
+          onContinue={() => setCurrentPage("memories")}
+        />
+      );
+    } else if (currentPage === "memories") {
+      page = (
+        <PhotoWall
+          onContinue={() => setCurrentPage("cake")}
+        />
+      );
+    } else {
+      page = <Cake />;
+    }
   }
 
   return (
