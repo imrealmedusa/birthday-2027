@@ -1,0 +1,222 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+.lock-screen {
+  min-height: 100vh;
+  min-height: 100svh;
+  width: 100%;
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(145deg, #fff7f1, #ffe5eb 50%, #f9dce8);
+  color: #684451;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.lock-screen h1 {
+  position: relative;
+  z-index: 2;
+  max-width: 650px;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(35px, 7vw, 58px);
+  line-height: 1.2;
+  font-weight: 500;
+  color: #92586d;
+  margin: 15px 0;
+}
+
+.lock-screen > p:not(.lock-footer) {
+  position: relative;
+  z-index: 2;
+  color: #a77786;
+  font-size: 15px;
+  margin: 10px 0 30px;
+}
+
+.countdown {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 15px 0;
+}
+
+.countdown > div {
+  width: 105px;
+  min-height: 110px;
+  padding: 18px 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.58);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 20px;
+  box-shadow: 0 10px 35px rgba(175, 107, 130, 0.12);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  animation: cardFloat 3s ease-in-out infinite;
+}
+
+.countdown > div:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.countdown > div:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+.countdown > div:nth-child(4) {
+  animation-delay: 0.6s;
+}
+
+.countdown strong {
+  font-family: 'Playfair Display', serif;
+  font-size: 38px;
+  font-weight: 500;
+  color: #a45f79;
+}
+
+.countdown span {
+  margin-top: 5px;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #bd8b9c;
+}
+
+.lock-footer {
+  position: relative;
+  z-index: 2;
+  margin-top: 40px;
+  color: #bd8298;
+  font-family: 'Playfair Display', serif;
+  font-size: 17px;
+  font-style: italic;
+}
+
+.floating-hearts {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.floating-hearts span {
+  position: absolute;
+  bottom: -60px;
+  color: rgba(211, 126, 157, 0.38);
+  font-size: 25px;
+  animation: heartFloat 12s linear infinite;
+}
+
+.floating-hearts span:nth-child(1) {
+  left: 10%;
+  animation-delay: 0s;
+  font-size: 25px;
+}
+
+.floating-hearts span:nth-child(2) {
+  left: 30%;
+  animation-delay: 3s;
+  font-size: 35px;
+}
+
+.floating-hearts span:nth-child(3) {
+  left: 65%;
+  animation-delay: 1s;
+  font-size: 28px;
+}
+
+.floating-hearts span:nth-child(4) {
+  left: 85%;
+  animation-delay: 5s;
+  font-size: 40px;
+}
+
+@keyframes heartFloat {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(-115vh) rotate(35deg);
+    opacity: 0;
+  }
+}
+
+@keyframes cardFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+.loading-screen {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(145deg, #fff7f1, #f9dce8);
+  color: #92586d;
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  text-align: center;
+  padding: 20px;
+}
+
+@media (max-width: 480px) {
+  .lock-screen {
+    padding: 25px 15px;
+  }
+
+  .lock-screen h1 {
+    font-size: 38px;
+  }
+
+  .lock-screen > p:not(.lock-footer) {
+    font-size: 14px;
+  }
+
+  .countdown {
+    gap: 9px;
+  }
+
+  .countdown > div {
+    width: 75px;
+    min-height: 88px;
+    padding: 12px 5px;
+    border-radius: 15px;
+  }
+
+  .countdown strong {
+    font-size: 29px;
+  }
+
+  .countdown span {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+}

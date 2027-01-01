@@ -1,0 +1,988 @@
+
+/* =========================================
+   MAIN BIRTHDAY CAKE PAGE
+========================================= */
+
+.cake-page {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 30px 16px 50px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  overflow-x: hidden;
+  background: linear-gradient(160deg, #fff5f8 0%, #ffe4ed 50%, #fff0f5 100%);
+  color: #71394f;
+  font-family: inherit;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+/* HEADING */
+
+.cake-heading {
+  width: 100%;
+  margin-bottom: 5px;
+  z-index: 2;
+}
+
+.cake-heading h1 {
+  margin: 0 0 10px;
+  color: #d94f83;
+  font-size: clamp(26px, 5vw, 42px);
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.cake-heading p {
+  margin: 0;
+  color: #966078;
+  font-size: clamp(14px, 2.5vw, 17px);
+}
+
+/* 3D CAKE */
+
+.cake-scene {
+  width: min(100%, 750px);
+  height: 430px;
+  position: relative;
+  margin: 5px auto 0;
+  overflow: hidden;
+  border-radius: 28px;
+  background: radial-gradient(circle at 50% 45%, #fffafd 0%, #ffeaf2 65%, #ffdfeb 100%);
+  box-shadow:
+    0 15px 40px rgba(190, 92, 130, 0.12),
+    inset 0 0 25px rgba(255, 255, 255, 0.8);
+}
+
+.cake-scene canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
+  touch-action: pan-y;
+  outline: none;
+}
+
+/* INSTRUCTIONS */
+
+.cake-instructions {
+  margin: 8px 0 12px;
+  color: #a05c78;
+  font-size: 14px;
+}
+
+/* KNIFE AREA */
+
+.knife-area {
+  width: min(100%, 500px);
+  min-height: 75px;
+  margin: 8px auto 15px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  border: 2px dashed #efa4bf;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.65);
+  cursor: grab;
+  touch-action: none;
+  box-sizing: border-box;
+}
+
+.knife-area:active {
+  cursor: grabbing;
+}
+
+.cake-knife {
+  font-size: 34px;
+  flex-shrink: 0;
+  transform: rotate(-35deg);
+  transition: transform 0.2s ease;
+}
+
+.cake-knife.dragging {
+  transform: rotate(20deg) scale(1.2);
+}
+
+.knife-area p {
+  margin: 0;
+  color: #9b5873;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* CAKE BUTTONS */
+
+.cake-buttons {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  margin-top: 8px;
+}
+
+.cake-buttons button {
+  min-width: 175px;
+  padding: 14px 24px;
+  border: none;
+  border-radius: 50px;
+  background: linear-gradient(135deg, #f27ba6, #df568b);
+  color: white;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 7px 18px rgba(216, 82, 133, 0.25);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.cake-buttons button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 22px rgba(216, 82, 133, 0.35);
+  filter: brightness(1.04);
+}
+
+.cake-buttons button:active {
+  transform: scale(0.96);
+}
+
+/* CAKE MESSAGES */
+
+.cake-message {
+  width: min(100%, 500px);
+  margin: 25px auto 0;
+  padding: 22px 18px;
+  border: 1px solid rgba(230, 135, 169, 0.3);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.75);
+  box-shadow: 0 8px 25px rgba(190, 92, 130, 0.1);
+  animation: messageAppear 0.6s ease both;
+  box-sizing: border-box;
+}
+
+.cake-message h2 {
+  margin: 0 0 10px;
+  color: #d94f83;
+  font-size: clamp(20px, 4vw, 27px);
+}
+
+.cake-message p {
+  margin: 0;
+  color: #966078;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+@keyframes messageAppear {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================
+   BIRTHDAY LETTER
+========================================= */
+
+.letter-invitation {
+  text-align: center;
+  padding: 35px 20px 55px;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.letter-envelope {
+  width: 75px;
+  height: 75px;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  background: #ffe0eb;
+  color: #c56e91;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 25px rgba(190, 105, 140, 0.15);
+  animation: envelopePulse 2s infinite;
+}
+
+.letter-invitation h2 {
+  font-family: "Playfair Display", serif;
+  color: #a45f79;
+  font-size: 25px;
+  margin-bottom: 12px;
+}
+
+.letter-invitation p {
+  color: #916c79;
+  margin-bottom: 22px;
+  font-size: 14px;
+}
+
+.letter-invitation button {
+  border: none;
+  border-radius: 40px;
+  padding: 15px 30px;
+  color: white;
+  background: linear-gradient(120deg, #d58ba6, #b96d8c);
+  font-size: 15px;
+  cursor: pointer;
+  box-shadow: 0 8px 25px rgba(190, 105, 140, 0.2);
+}
+
+@keyframes envelopePulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.08);
+  }
+}
+
+/* LETTER OVERLAY */
+
+.letter-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(67, 39, 51, 0.65);
+  backdrop-filter: blur(9px);
+  -webkit-backdrop-filter: blur(9px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 18px;
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+.birthday-letter {
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+  max-height: 90dvh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  position: relative;
+  background: linear-gradient(145deg, #fffaf5, #fff0f4);
+  border: 1px solid #f5d4df;
+  border-radius: 22px;
+  padding: 40px 35px 30px;
+  box-shadow: 0 25px 80px rgba(45, 20, 32, 0.3);
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.letter-close {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  width: 35px;
+  height: 35px;
+  border: none;
+  border-radius: 50%;
+  background: #f8dce6;
+  color: #a45f79;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.letter-heart {
+  color: #d783a0;
+  margin-bottom: 15px;
+  animation: envelopePulse 2s infinite;
+}
+
+.letter-eyebrow {
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: #bd8298;
+  margin-bottom: 17px;
+}
+
+.birthday-letter h2 {
+  font-family: "Playfair Display", serif;
+  color: #a45f79;
+  font-size: 32px;
+  font-weight: 500;
+  margin-bottom: 15px;
+}
+
+.letter-divider {
+  color: #d58ba6;
+  font-size: 13px;
+  margin-bottom: 25px;
+}
+
+.letter-body {
+  font-family: "Playfair Display", serif;
+  color: #795866;
+  font-size: 15px;
+  line-height: 1.9;
+  text-align: left;
+}
+
+.letter-body p {
+  margin-bottom: 17px;
+}
+
+.letter-final {
+  color: #bd6f8d;
+  font-style: italic;
+  font-weight: 600;
+}
+
+.letter-signature {
+  margin-top: 25px;
+  text-align: right;
+  color: #a77786;
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  line-height: 1.8;
+}
+
+.letter-signature span {
+  color: #bd6f8d;
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.letter-bottom-heart {
+  color: #d783a0;
+  font-size: 28px;
+  margin-top: 20px;
+}
+
+/* =========================================
+   FINAL BIRTHDAY SURPRISE
+========================================= */
+
+/*
+  The overlay uses fixed positioning and its own
+  scrolling area so the popup stays inside the
+  visible mobile screen.
+*/
+
+.final-surprise-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+
+  background: rgba(54, 20, 39, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 16px;
+  box-sizing: border-box;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+
+  animation: cinematicFadeIn 1.2s ease both;
+}
+
+.final-surprise {
+  position: relative;
+
+  width: 100%;
+  max-width: 560px;
+
+  max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
+
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+
+  flex-shrink: 0;
+  margin: auto;
+  box-sizing: border-box;
+
+  padding: 38px 28px;
+  border-radius: 28px;
+
+  text-align: center;
+  color: #71334d;
+
+  background: linear-gradient(145deg, #fff9fb, #ffe4ed, #fff0f5);
+
+  box-shadow:
+    0 0 35px rgba(255, 135, 180, 0.25),
+    0 25px 90px rgba(0, 0, 0, 0.3);
+
+  animation: cinematicPop 0.7s ease both;
+}
+
+/* CLOSE BUTTON */
+
+.final-close {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  width: 38px;
+  height: 38px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(232, 63, 104, 0.1);
+  color: #b83e65;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  z-index: 2;
+}
+
+/* HEART */
+
+.final-big-heart {
+  color: #ed648f;
+  margin: 5px auto 20px;
+  filter: drop-shadow(0 8px 15px rgba(237, 100, 143, 0.3));
+  animation: cinematicHeartbeat 1.5s ease-in-out infinite;
+  transform-origin: center;
+}
+
+/* SPARKLE LABEL */
+
+.final-sparkle {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  color: #d76b91;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  margin-bottom: 14px;
+}
+
+/* FINAL HEADING */
+
+.final-surprise h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(28px, 6vw, 39px);
+  color: #a83d65;
+  margin-bottom: 15px;
+}
+
+.final-intro {
+  line-height: 1.8;
+  font-size: 15px;
+  color: #805269;
+}
+
+/* RELATIONSHIP DATE */
+
+.relationship-date {
+  margin: 25px auto 20px;
+  padding: 17px;
+  max-width: 280px;
+  border: 1px solid rgba(205, 104, 140, 0.3);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.relationship-date span,
+.relationship-date strong {
+  display: block;
+}
+
+.relationship-date span {
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-bottom: 7px;
+  color: #b56a86;
+}
+
+.relationship-date strong {
+  font-family: Georgia, serif;
+  font-size: 22px;
+  color: #bd4c76;
+}
+
+/* RELATIONSHIP COUNTER */
+
+.together-label {
+  font-size: 14px;
+  margin: 20px 0 12px;
+  color: #805269;
+}
+
+.relationship-counter {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0 auto 25px;
+}
+
+.relationship-counter div {
+  min-width: 0;
+  padding: 13px 5px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid rgba(205, 104, 140, 0.18);
+}
+
+.relationship-counter strong,
+.relationship-counter span {
+  display: block;
+}
+
+.relationship-counter strong {
+  font-size: clamp(19px, 5vw, 26px);
+  color: #c14d79;
+  font-variant-numeric: tabular-nums;
+}
+
+.relationship-counter span {
+  font-size: 11px;
+  margin-top: 5px;
+  color: #9d6a7e;
+}
+
+/* FINAL MESSAGE */
+
+.final-message {
+  padding: 20px 15px;
+  border-top: 1px solid rgba(205, 104, 140, 0.25);
+  border-bottom: 1px solid rgba(205, 104, 140, 0.25);
+  border-radius: 16px;
+  line-height: 1.9;
+  font-size: 14px;
+  color: #805269;
+  animation: messageGlow 3s ease-in-out infinite alternate;
+}
+
+.final-message p + p {
+  margin-top: 12px;
+}
+
+.final-message h2 {
+  font-family: Georgia, serif;
+  color: #d34e7d;
+  font-size: 25px;
+  margin-top: 18px;
+}
+
+/* SIGNATURE */
+
+.final-ending-heart {
+  font-size: 30px;
+  margin: 22px 0 8px;
+}
+
+.final-signature {
+  font-family: Georgia, serif;
+  font-size: 20px;
+  color: #b84470;
+  font-weight: bold;
+  animation: signatureGlow 2.5s ease-in-out infinite alternate;
+}
+
+.final-small {
+  margin-top: 8px;
+  font-size: 13px;
+  color: #9d6a7e;
+}
+
+/* CELEBRATE BUTTON */
+
+.final-celebrate-button {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  margin: 24px auto 0;
+  padding: 14px 28px;
+
+  border: none;
+  border-radius: 30px;
+
+  background: linear-gradient(135deg, #ed78a0, #d94d7c);
+  color: white;
+
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+
+  box-shadow: 0 8px 20px rgba(217, 77, 124, 0.25);
+
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  animation: buttonGlow 2s ease-in-out infinite alternate;
+
+  white-space: normal;
+  overflow-wrap: anywhere;
+  box-sizing: border-box;
+}
+
+.final-celebrate-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(217, 77, 124, 0.4);
+}
+
+.final-celebrate-button:active {
+  transform: scale(0.96);
+}
+
+/* =========================================
+   CINEMATIC ANIMATIONS
+========================================= */
+
+@keyframes cinematicFadeIn {
+  from {
+    opacity: 0;
+    backdrop-filter: blur(0);
+    -webkit-backdrop-filter: blur(0);
+  }
+  to {
+    opacity: 1;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+}
+
+@keyframes cinematicPop {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes cinematicHeartbeat {
+  0%, 100% {
+    transform: scale(1);
+  }
+  15% {
+    transform: scale(1.13);
+  }
+  30% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.09);
+  }
+  60% {
+    transform: scale(1);
+  }
+}
+
+@keyframes messageGlow {
+  from {
+    box-shadow: 0 0 0 rgba(237, 100, 143, 0);
+  }
+  to {
+    box-shadow: 0 0 24px rgba(237, 100, 143, 0.16);
+  }
+}
+
+@keyframes signatureGlow {
+  from {
+    text-shadow: 0 0 2px rgba(255, 105, 155, 0.1);
+  }
+  to {
+    text-shadow: 0 0 15px rgba(255, 105, 155, 0.5);
+  }
+}
+
+@keyframes buttonGlow {
+  from {
+    box-shadow: 0 8px 20px rgba(217, 77, 124, 0.2);
+  }
+  to {
+    box-shadow: 0 8px 30px rgba(217, 77, 124, 0.5);
+  }
+}
+
+/* =========================================
+   FLOATING HEART CELEBRATION
+========================================= */
+
+.celebration-hearts {
+  position: fixed;
+  inset: 0;
+  z-index: 10002;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.celebration-heart {
+  position: absolute;
+  bottom: -50px;
+  font-size: clamp(25px, 5vw, 45px);
+  filter: drop-shadow(0 4px 10px rgba(220, 70, 125, 0.25));
+  will-change: transform, opacity;
+}
+
+.celebration-message {
+  position: fixed;
+  top: 20%;
+  left: 50%;
+  transform: translateX(-50%);
+
+  width: min(90%, 420px);
+  max-width: calc(100vw - 30px);
+
+  padding: 24px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 24px;
+
+  background: rgba(255, 247, 251, 0.96);
+  box-shadow: 0 15px 50px rgba(190, 75, 120, 0.25);
+
+  color: #d94f83;
+  text-align: center;
+
+  box-sizing: border-box;
+  animation: celebrationGlow 1.5s ease-in-out infinite alternate;
+}
+
+.celebration-message svg {
+  margin-bottom: 10px;
+}
+
+.celebration-message h2 {
+  font-family: Georgia, serif;
+  font-size: clamp(21px, 5vw, 29px);
+  margin-bottom: 10px;
+}
+
+.celebration-message p {
+  color: #966078;
+  font-size: 14px;
+}
+
+@keyframes celebrationGlow {
+  from {
+    box-shadow: 0 10px 30px rgba(190, 75, 120, 0.15);
+  }
+  to {
+    box-shadow: 0 10px 45px rgba(230, 80, 145, 0.4);
+  }
+}
+
+/* =========================================
+   TABLET RESPONSIVENESS
+========================================= */
+
+@media (max-width: 768px) {
+  .cake-page {
+    padding: 25px 12px 40px;
+  }
+
+  .cake-scene {
+    height: 380px;
+    border-radius: 22px;
+  }
+}
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 480px) {
+  .cake-page {
+    padding: 24px 12px 35px;
+  }
+
+  .cake-heading h1 {
+    font-size: 27px;
+  }
+
+  .cake-heading p {
+    font-size: 14px;
+  }
+
+  .cake-scene {
+    height: 340px;
+    border-radius: 20px;
+  }
+
+  .cake-instructions {
+    font-size: 12px;
+  }
+
+  .knife-area {
+    min-height: 65px;
+    gap: 10px;
+    padding: 10px;
+  }
+
+  .cake-knife {
+    font-size: 29px;
+  }
+
+  .knife-area p {
+    font-size: 12px;
+  }
+
+  .cake-buttons {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .cake-buttons button {
+    width: min(100%, 280px);
+    min-height: 48px;
+  }
+
+  .cake-message {
+    padding: 18px 14px;
+  }
+
+  /* Birthday letter */
+
+  .birthday-letter {
+    padding: 38px 23px 25px;
+    border-radius: 18px;
+  }
+
+  .birthday-letter h2 {
+    font-size: 27px;
+  }
+
+  .letter-body {
+    font-size: 14px;
+    line-height: 1.85;
+  }
+
+  .letter-invitation h2 {
+    font-size: 22px;
+  }
+
+  /* Final surprise */
+
+  .final-surprise-overlay {
+    padding: 10px;
+    align-items: center;
+  }
+
+  .final-surprise {
+    width: 100%;
+    max-width: 100%;
+    max-height: calc(100vh - 20px);
+    max-height: calc(100dvh - 20px);
+    padding: 34px 16px 24px;
+    border-radius: 20px;
+  }
+
+  .final-big-heart svg {
+    width: 55px;
+    height: 55px;
+  }
+
+  .relationship-counter {
+    gap: 5px;
+  }
+
+  .relationship-counter div {
+    padding: 10px 2px;
+  }
+
+  .relationship-counter span {
+    font-size: 10px;
+  }
+
+  .relationship-counter strong {
+    font-size: 19px;
+  }
+
+  .final-message {
+    padding: 15px 8px;
+    font-size: 13px;
+  }
+
+  .final-surprise h1 {
+    font-size: 27px;
+  }
+
+  .final-celebrate-button {
+    width: 100%;
+    max-width: 280px;
+    min-height: 48px;
+    padding: 14px 15px;
+  }
+
+  /* Celebration */
+
+  .celebration-message {
+    top: 20%;
+    width: calc(100% - 30px);
+    padding: 20px 14px;
+  }
+
+  .celebration-message h2 {
+    font-size: 23px;
+  }
+}
+
+/* VERY SMALL PHONES */
+
+@media (max-width: 360px) {
+  .cake-scene {
+    height: 300px;
+  }
+
+  .cake-heading h1 {
+    font-size: 24px;
+  }
+
+  .final-surprise {
+    padding: 32px 13px 20px;
+  }
+
+  .relationship-counter {
+    gap: 3px;
+  }
+
+  .relationship-counter div {
+    padding: 9px 1px;
+  }
+
+  .relationship-counter strong {
+    font-size: 17px;
+  }
+
+  .relationship-counter span {
+    font-size: 9px;
+  }
+}
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .final-surprise-overlay,
+  .final-surprise,
+  .final-big-heart,
+  .final-message,
+  .final-signature,
+  .final-celebrate-button,
+  .celebration-message,
+  .letter-envelope,
+  .letter-heart {
+    animation: none !important;
+  }
+}
