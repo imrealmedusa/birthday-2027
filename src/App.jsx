@@ -19,7 +19,6 @@ function App() {
     };
 
     updateCountdown();
-
     const timer = setInterval(updateCountdown, 1000);
 
     return () => clearInterval(timer);
@@ -31,14 +30,14 @@ function App() {
 
   let page;
 
-  // DEVELOPMENT PREVIEW MODE
-  if (import.meta.env.DEV && previewPage === "welcome") {
+  // PREVIEW MODE (works on Vercel and locally)
+  if (previewPage === "welcome") {
     page = (
       <Welcome
         onContinue={() => setCurrentPage("memories")}
       />
     );
-  } else if (import.meta.env.DEV && previewPage === "memories") {
+  } else if (previewPage === "memories") {
     page =
       currentPage === "cake" ? (
         <Cake />
@@ -47,7 +46,7 @@ function App() {
           onContinue={() => setCurrentPage("cake")}
         />
       );
-  } else if (import.meta.env.DEV && previewPage === "cake") {
+  } else if (previewPage === "cake") {
     page = <Cake />;
   }
 
@@ -63,24 +62,19 @@ function App() {
   // BIRTHDAY COUNTDOWN LOCK
   else if (timeLeft > 0) {
     const days = Math.floor(timeLeft / 86400000);
-    const hours = Math.floor(
-      (timeLeft % 86400000) / 3600000
-    );
-    const minutes = Math.floor(
-      (timeLeft % 3600000) / 60000
-    );
-    const seconds = Math.floor(
-      (timeLeft % 60000) / 1000
-    );
+    const hours = Math.floor((timeLeft % 86400000) / 3600000);
+    const minutes = Math.floor((timeLeft % 3600000) / 60000);
+    const seconds = Math.floor((timeLeft % 60000) / 1000);
 
     page = (
       <div className="lock-screen">
-       <div className="floating-hearts">
-  <span>💗</span>
-  <span>♡</span>
-  <span>💕</span>
-  <span>💖</span>
-</div>
+        <div className="floating-hearts">
+          <span>💗</span>
+          <span>♡</span>
+          <span>💕</span>
+          <span>💖</span>
+        </div>
+
         <h1>Something Special Is Waiting...</h1>
 
         <p>
@@ -116,7 +110,7 @@ function App() {
     );
   }
 
-  // BIRTHDAY WEBSITE NAVIGATION
+  // NORMAL BIRTHDAY NAVIGATION
   else if (currentPage === "welcome") {
     page = (
       <Welcome
